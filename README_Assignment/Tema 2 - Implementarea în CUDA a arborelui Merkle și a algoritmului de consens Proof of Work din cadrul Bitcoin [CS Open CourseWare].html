@@ -1,0 +1,1206 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0044)https://ocw.cs.pub.ro/courses/asc/teme/tema2 -->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr" data-darkreader-mode="dynamic" data-darkreader-scheme="dark" data-darkreader-proxy-injected="true"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style class="darkreader darkreader--fallback" media="screen"></style><style class="darkreader darkreader--user-agent" media="screen">@layer {
+html {
+    background-color: var(--darkreader-background-ffffff, #181a1b) !important;
+}
+html {
+    color-scheme: dark !important;
+}
+iframe {
+    color-scheme: dark !important;
+}
+html, body {
+    background-color: var(--darkreader-background-ffffff, #181a1b);
+}
+html, body {
+    border-color: var(--darkreader-border-4c4c4c, #736b5e);
+    color: var(--darkreader-text-000000, #e8e6e3);
+}
+a {
+    color: var(--darkreader-text-0040ff, #3391ff);
+}
+table {
+    border-color: var(--darkreader-border-808080, #545b5e);
+}
+mark {
+    color: var(--darkreader-text-000000, #e8e6e3);
+}
+::placeholder {
+    color: var(--darkreader-text-a9a9a9, #b2aba1);
+}
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    background-color: var(--darkreader-background-faffbd, #404400) !important;
+    color: var(--darkreader-text-000000, #e8e6e3) !important;
+}
+* {
+    scrollbar-color: var(--darkreader-background-b0b0b0, #454a4d) var(--darkreader-background-f1f1f1, #202324);
+}
+::selection {
+    background-color: var(--darkreader-background-0060d4, #004daa) !important;
+    color: var(--darkreader-text-ffffff, #e8e6e3) !important;
+}
+::-moz-selection {
+    background-color: var(--darkreader-background-0060d4, #004daa) !important;
+    color: var(--darkreader-text-ffffff, #e8e6e3) !important;
+}
+}</style><style class="darkreader darkreader--text" media="screen"></style><style class="darkreader darkreader--invert" media="screen">.jfk-bubble.gtx-bubble, .captcheck_answer_label > input + img, span#closed_text > img[src^="https://www.gstatic.com/images/branding/googlelogo"], span[data-href^="https://www.hcaptcha.com/"] > #icon, img.Wirisformula, a[data-testid="headerMediumLogo"]>svg, .d2l-navigation-link-image-container, .d2l-iframe-loading-container {
+    filter: invert(100%) hue-rotate(180deg) contrast(90%) !important;
+}</style><style class="darkreader darkreader--inline" media="screen">[data-darkreader-inline-bgcolor] {
+  background-color: var(--darkreader-inline-bgcolor) !important;
+}
+[data-darkreader-inline-bgimage] {
+  background-image: var(--darkreader-inline-bgimage) !important;
+}
+[data-darkreader-inline-border] {
+  border-color: var(--darkreader-inline-border) !important;
+}
+[data-darkreader-inline-border-bottom] {
+  border-bottom-color: var(--darkreader-inline-border-bottom) !important;
+}
+[data-darkreader-inline-border-left] {
+  border-left-color: var(--darkreader-inline-border-left) !important;
+}
+[data-darkreader-inline-border-right] {
+  border-right-color: var(--darkreader-inline-border-right) !important;
+}
+[data-darkreader-inline-border-top] {
+  border-top-color: var(--darkreader-inline-border-top) !important;
+}
+[data-darkreader-inline-boxshadow] {
+  box-shadow: var(--darkreader-inline-boxshadow) !important;
+}
+[data-darkreader-inline-color] {
+  color: var(--darkreader-inline-color) !important;
+}
+[data-darkreader-inline-fill] {
+  fill: var(--darkreader-inline-fill) !important;
+}
+[data-darkreader-inline-stroke] {
+  stroke: var(--darkreader-inline-stroke) !important;
+}
+[data-darkreader-inline-outline] {
+  outline-color: var(--darkreader-inline-outline) !important;
+}
+[data-darkreader-inline-stopcolor] {
+  stop-color: var(--darkreader-inline-stopcolor) !important;
+}
+[data-darkreader-inline-bg] {
+  background: var(--darkreader-inline-bg) !important;
+}
+[data-darkreader-inline-border-short] {
+  border: var(--darkreader-inline-border-short) !important;
+}
+[data-darkreader-inline-border-bottom-short] {
+  border-bottom: var(--darkreader-inline-border-bottom-short) !important;
+}
+[data-darkreader-inline-border-left-short] {
+  border-left: var(--darkreader-inline-border-left-short) !important;
+}
+[data-darkreader-inline-border-right-short] {
+  border-right: var(--darkreader-inline-border-right-short) !important;
+}
+[data-darkreader-inline-border-top-short] {
+  border-top: var(--darkreader-inline-border-top-short) !important;
+}
+[data-darkreader-inline-invert] {
+    filter: invert(100%) hue-rotate(180deg);
+}</style><style class="darkreader darkreader--variables" media="screen">:root {
+   --darkreader-neutral-background: var(--darkreader-background-ffffff, #181a1b);
+   --darkreader-neutral-text: var(--darkreader-text-000000, #e8e6e3);
+   --darkreader-selection-background: var(--darkreader-background-0060d4, #004daa);
+   --darkreader-selection-text: var(--darkreader-text-ffffff, #e8e6e3);
+}</style><style class="darkreader darkreader--root-vars" media="screen"></style>
+  
+  <title>
+    Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin    [CS Open CourseWare]
+  </title>
+
+  <meta name="generator" content="DokuWiki">
+<meta name="robots" content="index,follow">
+<meta name="date" content="2025-05-13T16:32:14+0300">
+<meta name="keywords" content="asc,teme,tema2">
+<link rel="search" type="application/opensearchdescription+xml" href="https://ocw.cs.pub.ro/courses/lib/exe/opensearch.php" title="CS Open CourseWare">
+<link rel="start" href="https://ocw.cs.pub.ro/courses/">
+<link rel="alternate" type="application/rss+xml" title="Recent Changes" href="https://ocw.cs.pub.ro/courses/feed.php">
+<link rel="alternate" type="application/rss+xml" title="Current Namespace" href="https://ocw.cs.pub.ro/courses/feed.php?mode=list&amp;ns=asc:teme">
+<link rel="alternate" type="text/html" title="Plain HTML" href="https://ocw.cs.pub.ro/courses/_export/xhtml/asc/teme/tema2">
+<link rel="canonical" href="http://ocw.cs.pub.ro/courses/asc/teme/tema2">
+<link rel="stylesheet" type="text/css" href="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/css.php"><style class="darkreader darkreader--sync" media="screen"></style>
+<script type="text/javascript">/*<![CDATA[*/var NS='asc:teme';var JSINFO = {"id":"asc:teme:tema2","namespace":"asc:teme","isadmin":0,"isauth":0};
+/*!]]>*/</script><meta name="darkreader" content="1946b90854384bd984159706e1d67821"><style class="darkreader darkreader--override" media="screen">.vimvixen-hint {
+    background-color: var(--darkreader-background-ffd76e, #684b00) !important;
+    border-color: var(--darkreader-background-c59d00, #9e7e00) !important;
+    color: var(--darkreader-text-302505, #d7d4cf) !important;
+}
+#vimvixen-console-frame {
+    color-scheme: light !important;
+}
+::placeholder {
+    opacity: 0.5 !important;
+}
+#edge-translate-panel-body,
+.MuiTypography-body1,
+.nfe-quote-text {
+    color: var(--darkreader-neutral-text) !important;
+}
+gr-main-header {
+    background-color: var(--darkreader-background-add8e6, #1b4958) !important;
+}
+.tou-z65h9k,
+.tou-mignzq,
+.tou-1b6i2ox,
+.tou-lnqlqk {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+.tou-75mvi {
+    background-color: var(--darkreader-background-cfecf5, #0f3a47) !important;
+}
+.tou-ta9e87,
+.tou-1w3fhi0,
+.tou-1b8t2us,
+.tou-py7lfi,
+.tou-1lpmd9d,
+.tou-1frrtv8,
+.tou-17ezmgn {
+    background-color: var(--darkreader-background-f5f5f5, #1e2021) !important;
+}
+.tou-uknfeu {
+    background-color: var(--darkreader-background-faedda, #432c09) !important;
+}
+.tou-6i3zyv {
+    background-color: var(--darkreader-background-85c3d8, #245d70) !important;
+}
+div.mermaid-viewer-control-panel .btn {
+    background-color: var(--darkreader-neutral-background);
+    fill: var(--darkreader-neutral-text);
+}
+svg g rect.er {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.er.entityBox {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.er.attributeBoxOdd {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.er.attributeBoxEven {
+    fill: var(--darkreader-selection-background);
+    fill-opacity: 0.8 !important;
+}
+svg rect.er.relationshipLabelBox {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g g.nodes rect,
+svg g g.nodes polygon {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.task {
+    fill: var(--darkreader-selection-background) !important;
+}
+svg line.messageLine0,
+svg line.messageLine1 {
+    stroke: var(--darkreader-neutral-text) !important;
+}
+div.mermaid .actor {
+    fill: var(--darkreader-neutral-background) !important;
+}
+mitid-authenticators-code-app > .code-app-container {
+    background-color: white !important;
+    padding-top: 1rem;
+}
+iframe#unpaywall[src$="unpaywall.html"] {
+    color-scheme: light !important;
+}
+select {
+    --darkreader-bg--form-control-background-color: rgba(22, 22, 22, 0) !important;
+}
+select * {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+body#tumblr {
+    --darkreader-bg--secondary-accent: 31, 32, 34 !important;
+    --darkreader-bg--white: 23, 23, 23 !important;
+    --darkreader-text--black: 228, 224, 218 !important;
+}
+:host {
+    --d2l-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+    --d2l-button-icon-background-color-hover: var(--darkreader-bg--d2l-color-gypsum) !important;
+    --d2l-color-ferrite: var(--darkreader-neutral-text) !important;
+    --d2l-color-sylvite: var(--darkreader-bg--d2l-color-sylvite) !important;
+    --d2l-dropdown-background-color: var(--darkreader-neutral-background) !important;
+    --d2l-dropdown-border-color: var(--darkreader-border--d2l-color-mica) !important;
+    --d2l-input-backgroud-color: var(--darkreader-neutral-background) !important;
+    --d2l-menu-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+    --d2l-tooltip-background-color: var(--darkreader-neutral-background) !important;
+    --d2l-tooltip-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+:host([_floating]) .d2l-floating-buttons-container {
+    background-color: var(--darkreader-neutral-background) !important;
+    border-top-color: var(--darkreader-border--d2l-color-mica) !important;
+    opacity: 0.88 !important;
+}
+d2l-card {
+    background: var(--darkreader-neutral-background) !important;
+    border-color: var(--darkreader-border--d2l-color-gypsum) !important;
+}
+d2l-dropdown-content > div,
+d2l-menu-item {
+    background-color: var(--darkreader-neutral-background) !important;
+    border-radius: 10px !important;
+}
+d2l-empty-state-simple {
+    border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+.d2l-button-filter > ul > li > a.vui-button {
+    border-color: var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-label-text:has(.d2l-button-subtle-content):hover,
+.d2l-label-text:has(.d2l-button-subtle-content):focus,
+.d2l-label-text:has(.d2l-button-subtle-content):active {
+    background-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+.d2l-navigation-centerer {
+    color: inherit !important;
+}
+.d2l-tabs-layout {
+    border-color: var(--darkreader-border--d2l-color-gypsum) !important;
+}
+.d2l-input,
+.d2l-calendar-date,
+.d2l-htmleditor-container {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+.d2l-collapsible-panel {
+    border: 1px solid var(--darkreader-border--d2l-color-mica) !important;
+    border-radius: 0.4rem !important;
+}
+.d2l-collapsible-panel-divider {
+    border-bottom: 1px solid var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-w2d-flex {
+    border-bottom: 2px solid var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-collapsible-panel scrolled,
+.d2l-collapsible-panel-header,
+.d2l-w2d-collection-fixed {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+.d2l-loading-spinner-bg {
+    fill: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+.d2l-loading-spinner-bg-stroke {
+    stroke: var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-loading-spinner-wrapper svg path,
+.d2l-loading-spinner-wrapper svg circle {
+    fill: var(--darkreader-neutral-background) !important;
+}</style>
+<script type="text/javascript" charset="utf-8" src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/js.php"></script>
+<script type="text/x-mathjax-config;executed=true">/*<![CDATA[*/MathJax.Hub.Config({
+    tex2jax: {
+        inlineMath: [ ["$","$"], ["\\(","\\)"] ],
+        displayMath: [ ["$$","$$"], ["\\[","\\]"] ],
+        processEscapes: true
+    }
+});
+/*!]]>*/</script>
+<script src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/MathJax.js.download" id=""></script>
+<script type="text/javascript">/*<![CDATA[*/
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+		  
+/*!]]>*/</script><script src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/ga.js.download" type="text/javascript"></script>
+<script type="text/javascript">/*<![CDATA[*/
+var pageTracker = _gat._getTracker("UA-38383934-1");
+pageTracker._initData();
+pageTracker._trackPageview();
+		  
+/*!]]>*/</script>
+
+  <link rel="shortcut icon" href="https://ocw.cs.pub.ro/courses/lib/tpl/arctic/images/favicon.ico">
+
+  
+<style type="text/css">.MathJax_Hover_Frame {border-radius: .25em; -webkit-border-radius: .25em; -moz-border-radius: .25em; -khtml-border-radius: .25em; box-shadow: 0px 0px 15px #83A; -webkit-box-shadow: 0px 0px 15px #83A; -moz-box-shadow: 0px 0px 15px #83A; -khtml-box-shadow: 0px 0px 15px #83A; border: 1px solid #A6D ! important; display: inline-block; position: absolute}
+.MathJax_Menu_Button .MathJax_Hover_Arrow {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 4px; -webkit-border-radius: 4px; -moz-border-radius: 4px; -khtml-border-radius: 4px; font-family: 'Courier New',Courier; font-size: 9px; color: #F0F0F0}
+.MathJax_Menu_Button .MathJax_Hover_Arrow span {display: block; background-color: #AAA; border: 1px solid; border-radius: 3px; line-height: 0; padding: 4px}
+.MathJax_Hover_Arrow:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_Hover_Arrow:hover span {background-color: #CCC!important}
+</style><style class="darkreader darkreader--sync" media="screen"></style><style type="text/css">#MathJax_About {position: fixed; left: 50%; width: auto; text-align: center; border: 3px outset; padding: 1em 2em; background-color: #DDDDDD; color: black; cursor: default; font-family: message-box; font-size: 120%; font-style: normal; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; border-radius: 15px; -webkit-border-radius: 15px; -moz-border-radius: 15px; -khtml-border-radius: 15px; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_About.MathJax_MousePost {outline: none}
+.MathJax_Menu {position: absolute; background-color: white; color: black; width: auto; padding: 2px; border: 1px solid #CCCCCC; margin: 0; cursor: default; font: menu; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+.MathJax_MenuItem {padding: 2px 2em; background: transparent}
+.MathJax_MenuArrow {position: absolute; right: .5em; padding-top: .25em; color: #666666; font-size: .75em}
+.MathJax_MenuActive .MathJax_MenuArrow {color: white}
+.MathJax_MenuArrow.RTL {left: .5em; right: auto}
+.MathJax_MenuCheck {position: absolute; left: .7em}
+.MathJax_MenuCheck.RTL {right: .7em; left: auto}
+.MathJax_MenuRadioCheck {position: absolute; left: 1em}
+.MathJax_MenuRadioCheck.RTL {right: 1em; left: auto}
+.MathJax_MenuLabel {padding: 2px 2em 4px 1.33em; font-style: italic}
+.MathJax_MenuRule {border-top: 1px solid #CCCCCC; margin: 4px 1px 0px}
+.MathJax_MenuDisabled {color: GrayText}
+.MathJax_MenuActive {background-color: Highlight; color: HighlightText}
+.MathJax_MenuDisabled:focus, .MathJax_MenuLabel:focus {background-color: #E8E8E8}
+.MathJax_ContextMenu:focus {outline: none}
+.MathJax_ContextMenu .MathJax_MenuItem:focus {outline: none}
+#MathJax_AboutClose {top: .2em; right: .2em}
+.MathJax_Menu .MathJax_MenuClose {top: -10px; left: -10px}
+.MathJax_MenuClose {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; font-family: 'Courier New',Courier; font-size: 24px; color: #F0F0F0}
+.MathJax_MenuClose span {display: block; background-color: #AAA; border: 1.5px solid; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; line-height: 0; padding: 8px 0 6px}
+.MathJax_MenuClose:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_MenuClose:hover span {background-color: #CCC!important}
+.MathJax_MenuClose:hover:focus {outline: none}
+</style><style class="darkreader darkreader--sync" media="screen"></style><style type="text/css">.MathJax_Preview .MJXf-math {color: inherit!important}
+</style><style class="darkreader darkreader--sync" media="screen"></style><style type="text/css">.MJX_Assistive_MathML {position: absolute!important; top: 0; left: 0; clip: rect(1px, 1px, 1px, 1px); padding: 1px 0 0 0!important; border: 0!important; height: 1px!important; width: 1px!important; overflow: hidden!important; display: block!important; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none}
+.MJX_Assistive_MathML.MJX_Assistive_MathML_Block {width: 100%!important}
+</style><style class="darkreader darkreader--sync" media="screen"></style><style type="text/css">#MathJax_Zoom {position: absolute; background-color: #F0F0F0; overflow: auto; display: block; z-index: 301; padding: .5em; border: 1px solid black; margin: 0; font-weight: normal; font-style: normal; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; -webkit-box-sizing: content-box; -moz-box-sizing: content-box; box-sizing: content-box; box-shadow: 5px 5px 15px #AAAAAA; -webkit-box-shadow: 5px 5px 15px #AAAAAA; -moz-box-shadow: 5px 5px 15px #AAAAAA; -khtml-box-shadow: 5px 5px 15px #AAAAAA; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_ZoomOverlay {position: absolute; left: 0; top: 0; z-index: 300; display: inline-block; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+#MathJax_ZoomFrame {position: relative; display: inline-block; height: 0; width: 0}
+#MathJax_ZoomEventTrap {position: absolute; left: 0; top: 0; z-index: 302; display: inline-block; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+</style><style class="darkreader darkreader--sync" media="screen"></style><style type="text/css">.MathJax_Preview {color: #888}
+#MathJax_Message {position: fixed; left: 1em; bottom: 1.5em; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap}
+#MathJax_MSIE_Frame {position: absolute; top: 0; left: 0; width: 0px; z-index: 101; border: 0px; margin: 0px; padding: 0px}
+.MathJax_Error {color: #CC0000; font-style: italic}
+</style><style class="darkreader darkreader--sync" media="screen"></style><style type="text/css">.MJXp-script {font-size: .8em}
+.MJXp-right {-webkit-transform-origin: right; -moz-transform-origin: right; -ms-transform-origin: right; -o-transform-origin: right; transform-origin: right}
+.MJXp-bold {font-weight: bold}
+.MJXp-italic {font-style: italic}
+.MJXp-scr {font-family: MathJax_Script,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-frak {font-family: MathJax_Fraktur,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-sf {font-family: MathJax_SansSerif,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-cal {font-family: MathJax_Caligraphic,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-mono {font-family: MathJax_Typewriter,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-largeop {font-size: 150%}
+.MJXp-largeop.MJXp-int {vertical-align: -.2em}
+.MJXp-math {display: inline-block; line-height: 1.2; text-indent: 0; font-family: 'Times New Roman',Times,STIXGeneral,serif; white-space: nowrap; border-collapse: collapse}
+.MJXp-display {display: block; text-align: center; margin: 1em 0}
+.MJXp-math span {display: inline-block}
+.MJXp-box {display: block!important; text-align: center}
+.MJXp-box:after {content: " "}
+.MJXp-rule {display: block!important; margin-top: .1em}
+.MJXp-char {display: block!important}
+.MJXp-mo {margin: 0 .15em}
+.MJXp-mfrac {margin: 0 .125em; vertical-align: .25em}
+.MJXp-denom {display: inline-table!important; width: 100%}
+.MJXp-denom > * {display: table-row!important}
+.MJXp-surd {vertical-align: top}
+.MJXp-surd > * {display: block!important}
+.MJXp-script-box > *  {display: table!important; height: 50%}
+.MJXp-script-box > * > * {display: table-cell!important; vertical-align: top}
+.MJXp-script-box > *:last-child > * {vertical-align: bottom}
+.MJXp-script-box > * > * > * {display: block!important}
+.MJXp-mphantom {visibility: hidden}
+.MJXp-munderover {display: inline-table!important}
+.MJXp-over {display: inline-block!important; text-align: center}
+.MJXp-over > * {display: block!important}
+.MJXp-munderover > * {display: table-row!important}
+.MJXp-mtable {vertical-align: .25em; margin: 0 .125em}
+.MJXp-mtable > * {display: inline-table!important; vertical-align: middle}
+.MJXp-mtr {display: table-row!important}
+.MJXp-mtd {display: table-cell!important; text-align: center; padding: .5em 0 0 .5em}
+.MJXp-mtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-mlabeledtr {display: table-row!important}
+.MJXp-mlabeledtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mlabeledtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-merror {background-color: #FFFF88; color: #CC0000; border: 1px solid #CC0000; padding: 1px 3px; font-style: normal; font-size: 90%}
+.MJXp-scale0 {-webkit-transform: scaleX(.0); -moz-transform: scaleX(.0); -ms-transform: scaleX(.0); -o-transform: scaleX(.0); transform: scaleX(.0)}
+.MJXp-scale1 {-webkit-transform: scaleX(.1); -moz-transform: scaleX(.1); -ms-transform: scaleX(.1); -o-transform: scaleX(.1); transform: scaleX(.1)}
+.MJXp-scale2 {-webkit-transform: scaleX(.2); -moz-transform: scaleX(.2); -ms-transform: scaleX(.2); -o-transform: scaleX(.2); transform: scaleX(.2)}
+.MJXp-scale3 {-webkit-transform: scaleX(.3); -moz-transform: scaleX(.3); -ms-transform: scaleX(.3); -o-transform: scaleX(.3); transform: scaleX(.3)}
+.MJXp-scale4 {-webkit-transform: scaleX(.4); -moz-transform: scaleX(.4); -ms-transform: scaleX(.4); -o-transform: scaleX(.4); transform: scaleX(.4)}
+.MJXp-scale5 {-webkit-transform: scaleX(.5); -moz-transform: scaleX(.5); -ms-transform: scaleX(.5); -o-transform: scaleX(.5); transform: scaleX(.5)}
+.MJXp-scale6 {-webkit-transform: scaleX(.6); -moz-transform: scaleX(.6); -ms-transform: scaleX(.6); -o-transform: scaleX(.6); transform: scaleX(.6)}
+.MJXp-scale7 {-webkit-transform: scaleX(.7); -moz-transform: scaleX(.7); -ms-transform: scaleX(.7); -o-transform: scaleX(.7); transform: scaleX(.7)}
+.MJXp-scale8 {-webkit-transform: scaleX(.8); -moz-transform: scaleX(.8); -ms-transform: scaleX(.8); -o-transform: scaleX(.8); transform: scaleX(.8)}
+.MJXp-scale9 {-webkit-transform: scaleX(.9); -moz-transform: scaleX(.9); -ms-transform: scaleX(.9); -o-transform: scaleX(.9); transform: scaleX(.9)}
+.MathJax_PHTML .noError {vertical-align: ; font-size: 90%; text-align: left; color: black; padding: 1px 3px; border: 1px solid}
+</style><style class="darkreader darkreader--sync" media="screen"></style></head>
+<body><div id="MathJax_Message" style="display: none;"></div>
+<div id="wrapper" class="show">
+  <div class="dokuwiki">
+
+    
+    <div class="stylehead">
+      <div class="header">
+        <div class="pagename">
+          <a href="https://ocw.cs.pub.ro/courses/asc/"><img height="70" src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/sigla_asc.png"> </a>        </div>
+        <div class="logo">
+          <a style="color: rgb(170, 170, 170) !important; --darkreader-inline-color: var(--darkreader-text-aaaaaa, #b2aca2);" href="https://ocw.cs.pub.ro/courses/" data-darkreader-inline-color="">Open CourseWare</a>        </div>
+      </div>
+    
+       
+      <div class="breadcrumbs">
+              </div>
+      
+            </div>
+
+                  <div class="bar" id="bar__top">
+        <div class="bar-left">
+                  </div>
+        <div class="bar-right">
+          <a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2?do=recent" class="action recent" accesskey="r" rel="nofollow" title="Recent changes [R]">Recent changes</a><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2?do=login&amp;sectok=610660121f22f509704a8f69a603cdc8" class="action login" rel="nofollow" title="Login">Login</a>        </div>
+    </div>
+        
+    
+    
+    
+              <div class="left_page">
+          
+<h1 class="sectionedit1" id="tema_2_-_implementarea_in_cuda_a_arborelui_merkle_si_a_algoritmului_de_consens_proof_of_work_din_cadrul_bitcoin">Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin</h1>
+<div class="level1">
+
+<p>
+</p><p></p><div class="noteimportant">
+<p></p>
+<ul>
+<li class="level1"><div class="li"> <strong>Deadline soft:</strong> <strong>18 Mai 2025, ora 23:55</strong> <del><strong>11 Mai 2025, ora 23:55</strong>. Primiți un bonus de 10% din punctajul obținut pentru trimiterea temei înainte de <strong>8 Mai 2025, ora 23:55</strong>. Veți primi o depunctare de 10% din punctajul maxim al temei pentru fiecare zi de întârziere, până la maxim 7 zile, adică până pe <strong>18 Mai 2025, ora 23:55</strong></del>.</div>
+</li>
+<li class="level1"><div class="li"> <strong>Deadline hard:</strong> <strong>18 Mai 2025, ora 23:55</strong>.</div>
+</li>
+<li class="level1"><div class="li"> <strong>Responsabili:</strong> <a href="mailto:tudor.calafeteanu@upb.ro" class="mail" title="tudor.calafeteanu@upb.ro">Tudor Calafeteanu</a>, <a href="mailto:costin.carabas@gmail.com" class="mail" title="costin.carabas@gmail.com">Costin Carabaș</a></div>
+</li>
+</ul>
+
+<p>
+
+</p></div><p></p>
+<p></p>
+
+<p>
+</p><p></p><div class="notetip">
+<p></p>
+<ul>
+<li class="level1"><div class="li"> Dată publicare: 27 Aprilie 2025</div>
+</li>
+</ul>
+
+<p>
+
+</p></div><p></p>
+<p></p>
+
+</div>
+
+<h2 class="sectionedit2" id="enunt">Enunț</h2>
+<div class="level2">
+
+<p>
+Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin.
+</p>
+
+<p>
+</p><p></p><div class="noteimportant"><strong>Disclaimer</strong>: Această temă a pornit de la algoritmul Bitcoin descris în <a href="https://bitcoin.org/bitcoin.pdf" class="urlextern" title="https://bitcoin.org/bitcoin.pdf" rel="nofollow">whitepaper</a>, însă nu replică în totalitate algoritmul și structurile de date.
+</div><p></p>
+<p></p>
+
+</div>
+
+<h2 class="sectionedit3" id="obiectivele_temei">Obiectivele temei</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Utilizarea eficientă a limbajului CUDA pentru programarea GPU-urilor, învățat la laborator;</div>
+</li>
+<li class="level1"><div class="li"> Înțelegerea conceptelor de bază ale blockchain-ului;</div>
+</li>
+<li class="level1"><div class="li"> Participarea la algoritmul de consens din perspectiva unui nod;</div>
+</li>
+</ul>
+
+</div>
+
+<h2 class="sectionedit4" id="introducere">Introducere</h2>
+<div class="level2">
+
+<p>
+Blockchain-ul este o tehnologie care a devenit cunoscută odată cu apariția criptomonedelor, precum Bitcoin-ul, Ethereum, etc. Este o bază de date descentralizată și distribuită a tranzacțiilor și datelor, care funcționează pe baza unui lanț de blocuri. Fiecare bloc conține un set de tranzacții și este legat de blocurile anterioare printr-un proces de criptare și verificare, cunoscut sub numele de “hashing”, formând astfel o structură sigură, imutabilă și transparentă. Dacă cineva ar încerca să modifice un bloc, ar trebui să modifice toate blocurile următoare, lucru extrem de dificil datorită mecanismelor criptografice.
+</p>
+
+<p>
+<a href="https://ocw.cs.pub.ro/courses/_detail/asc/teme/blockchain.jpg?id=asc%3Ateme%3Atema2" class="media" title="asc:teme:blockchain.jpg"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/blockchain.jpg" class="media" alt="" width="700"></a>
+</p>
+
+<p>
+<strong>Descentralizare</strong>: Datele sunt stocate și gestionate de o rețea descentralizată de noduri, eliminând astfel nevoia de o autoritate centrală.
+</p>
+
+<p>
+<strong>Imutabilitate</strong>: Datele înregistrate în blocurile blockchain-ului sunt imutabile și nu pot fi modificate sau șterse ulterior.
+</p>
+
+<p>
+<strong>Transparență</strong>: Tranzacțiile și înregistrările sunt publice și transparente, iar oricine poate să le verifice.
+</p>
+
+<p>
+<strong>Securitate</strong>: Criptografia și algoritmii de consens asigură securitatea și integritatea datelor stocate în blockchain.
+</p>
+
+</div>
+
+<h2 class="sectionedit5" id="algoritmul_de_consens">Algoritmul de consens</h2>
+<div class="level2">
+
+<p>
+Calculatoarele participante la consens se numesc noduri (sau mineri în cazul PoW). Aceste noduri nu se cunosc și nu au încredere unele în altele.
+Scopul unui mecanism de consens este de a aduce toate nodurile în acord, adică de a avea încredere unul în celălalt, într-un mediu în care nodurile nu au încredere unul în celălalt.
+</p>
+<ul>
+<li class="level1"><div class="li"> Minerii (aceștia veți fi voi) efectuează lucrări de calcul în rezolvarea unei probleme matematice complexe. Demonstrarea rezolvării problemei aduce de la sine și încredere.</div>
+</li>
+<li class="level1"><div class="li"> Problema matematică poate deveni mai complexă, în funcție de numărul de participanți la consens.</div>
+</li>
+</ul>
+
+<p>
+Minerul care a rezolvat primul problema, va propaga răspunsul în rețea, iar acest va fi validat de către ceilalți participanți la rețea. Astfel, problema are 2 proprietăți:
+</p>
+<ul>
+<li class="level1"><div class="li"> Este greu de calculat răspunsul;</div>
+</li>
+<li class="level1"><div class="li"> Este ușor de verificat răspunsul.</div>
+</li>
+</ul>
+
+<p>
+Minerul care a rezolvat primul problema va fi recompensat. În cazul vostru, veți primi punctaj 😁
+</p>
+
+</div>
+
+<h2 class="sectionedit6" id="structura_unui_bloc">Structura unui bloc</h2>
+<div class="level2">
+
+<p>
+Un bloc este format din:
+</p>
+
+<p>
+1. Hash-ul blocului anterior, care creează conexiunea cu blocurile anterioare și asigură continuitatea și securitatea lanțului;
+</p>
+
+<p>
+2. Root hash-ul tranzacțiilor (Merkle root), adică hash-ul rezultat dintr-un arbore Merkle construit pe baza tranzacțiilor din bloc. Permite validarea rapidă a tranzacțiilor fără a le parcurge individual. Algoritmul este următorul:
+</p>
+<pre class="code">  a. Se face hash-ul fiecărei tranzacții individuale.
+  b. Se grupează hash-urile câte două și se calculează un nou hash pentru fiecare pereche.
+  c. Se repetă procesul de grupare și hashing până când rămâne un singur hash - Merkle root-ul.</pre>
+
+<p>
+</p><p></p><div class="notetip">
+Dacă există un număr impar de hash-uri într-un nivel, ultimul hash se dublează pentru a forma o pereche.
+
+</div><p></p>
+<p></p>
+<div class="hiddenGlobal  hiddenActive hiddenHidden"><div class="hiddenElements"></div><div class="hiddenHead  hiddenSinceBeginning"><div class="hiddenOnHidden">
+<p>
+Click pentru a vedea un exemplu de calcul Merkle root
+</p>
+</div><div class="hiddenOnVisible">
+<p>
+Click pentru a vedea un exemplu de calcul Merkle root
+</p>
+</div></div> <!-- .hiddenHead --><div class="hiddenBody"><pre class="code">Nivel 0:
+Tx1: "VBJJJUBSYWLBPLUN" -- SHA256 --&gt; "dad1020a77b640cad9a44b80e689f0b467e42e67e24a2bd23e10d10bc513dc20"
+Tx2: "UBXGGEAYZTXLXKAL" -- SHA256 --&gt; "9a64594a9bee37f5378ffa87bcc44b1412eedd542e007200af4af598f5c14429"
+Tx3: "UILARBVQAAOWYDKV" -- SHA256 --&gt; "5853c3fbf9099e07e1668e110f0c8f37a26e8706be1aa3b964593819c359bb5e"
+Tx4: "NAHPEHOTTNBOJQHR" -- SHA256 --&gt; "43dab3e61ac812e9c0b7e299d4ea603884eb1023d39a0f0568f0e69bb04e36b6"
+Tx5: "VRKAKNASZPTJUVMQ" -- SHA256 --&gt; "f80412748b9c56d59e9ca23d45f9dd28daab3e36fd110e2490dbeca485c0efaf"
+
+Nivel 1:
+Tx12: "dad1020a77b640cad9a44b80e689f0b467e42e67e24a2bd23e10d10bc513dc209a64594a9bee37f5378ffa87bcc44b1412eedd542e007200af4af598f5c14429" -- SHA256 --&gt; "e5f4ed1fb64870a7a3ee6bf9c31ba3e1eb1887d3afa5c92482896b060323cf80"
+Tx34: "5853c3fbf9099e07e1668e110f0c8f37a26e8706be1aa3b964593819c359bb5e43dab3e61ac812e9c0b7e299d4ea603884eb1023d39a0f0568f0e69bb04e36b6" -- SHA256 --&gt; "06962284b21218613fdfb4146a775fc6586eff41c3834a15173ac83d53f2c40c"
+Tx55: "f80412748b9c56d59e9ca23d45f9dd28daab3e36fd110e2490dbeca485c0efaff80412748b9c56d59e9ca23d45f9dd28daab3e36fd110e2490dbeca485c0efaf" -- SHA256 --&gt; "fbc56527df5f7b9d33e1af001c04a559c84d588cc4199038a2735467ab830f66"
+
+Nivel 2:
+Tx1234: "e5f4ed1fb64870a7a3ee6bf9c31ba3e1eb1887d3afa5c92482896b060323cf8006962284b21218613fdfb4146a775fc6586eff41c3834a15173ac83d53f2c40c" -- SHA256 --&gt; "5e74a2c7bbb58a67ad0a816f42e3dc10a1c2c82778f83f5ad73d5ad5d2301036"
+Tx5555: "fbc56527df5f7b9d33e1af001c04a559c84d588cc4199038a2735467ab830f66fbc56527df5f7b9d33e1af001c04a559c84d588cc4199038a2735467ab830f66" -- SHA256 --&gt; "e2d8d4a8b90fa567df034d02b2a0ca30e7fbe1ac651cffbc2cd08282a8131bb7"
+
+Nivel 3:
+Tx12345555 (Merkle root): "5e74a2c7bbb58a67ad0a816f42e3dc10a1c2c82778f83f5ad73d5ad5d2301036e2d8d4a8b90fa567df034d02b2a0ca30e7fbe1ac651cffbc2cd08282a8131bb7" -- SHA256 --&gt; "a660484fcf1c3b54d470e172c0472e68eadadfc2c6078b98519703586fd5eaed"</pre>
+</div></div>
+<p>
+3. Nonce (Number used only once) - un număr întreg random, pozitiv, pe 32 biți, pe care minerii încearcă să îl găsească, astfel încât aplicarea funcției de hashing, cum ar fi SHA-256, asupra block-ului rezultat prin includerea nonce-ului la finalul blocului, să fie mai mic decât o dificultate threshold (un alt hash, ales în funcție de numărul de 0-uri consecutive din prefix). Munca medie necesară pentru găsirea nonce-ului este exponențială în funcție de numărul de biți zero necesari și poate fi verificată prin executarea unui singur hash. Nonce-ul trebuie să îl găsiți prin metoda trial-and-error, pornind de la 0 și incrementând la fiecare iterație, pana la valoarea maximă pe 32 biți, i.e. uint32_max.
+</p>
+<div class="hiddenGlobal  hiddenActive hiddenHidden"><div class="hiddenElements"></div><div class="hiddenHead  hiddenSinceBeginning"><div class="hiddenOnHidden">
+<p>
+Click pentru a vedea un exemplu de generare a hash-ului unui bloc, în urma găsirii unui nonce valid
+</p>
+</div><div class="hiddenOnVisible">
+<p>
+Click pentru a vedea un exemplu de generare a hash-ului unui bloc, în urma găsirii unui nonce valid
+</p>
+</div></div> <!-- .hiddenHead --><div class="hiddenBody"><pre class="code">Fie dificultatea aleasă 4, i.e. "0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff".
+
+Hash-ul blocului anterior: "000000000000000000034158a91c1876f5fc2add1e69641e908956ac9de45b93".
+Merkle root: "a660484fcf1c3b54d470e172c0472e68eadadfc2c6078b98519703586fd5eaed".
+Nonce-ul găsit: 2429400
+Hash-ul blocului rezultat: "000000000000000000034158a91c1876f5fc2add1e69641e908956ac9de45b93a660484fcf1c3b54d470e172c0472e68eadadfc2c6078b98519703586fd5eaed2429400" -- SHA256 --&gt; "0000aea01a49077c7843be9428d087b1f3b02de9cdbd6f30464413ea0b1628b2" &lt; "0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff".
+</pre>
+</div></div>
+<p>
+Hash-ul blocului rezultat în urma găsirii unui nonce valid va deveni “hash-ul blocului anterior” pentru următorul bloc de tranzacții. De aici vine denumirea de blockchain: se creează un lanț de blocuri, iar fiecare bloc depinde de cel anterior.
+</p>
+
+<p>
+</p><p></p><div class="notetip">
+Nonce-ul valid găsit nu e unic. Pot exista mai multe nonce-uri care să genereze un hash al blocului mai mic decât dificultatea aleasă.
+
+</div><p></p>
+<p></p>
+
+<p>
+<a href="https://ocw.cs.pub.ro/courses/_detail/asc/teme/merkle.png?id=asc%3Ateme%3Atema2" class="media" title="asc:teme:merkle.png"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/merkle.png" class="media" alt="" width="300"></a>
+</p>
+
+<p>
+<a href="https://ocw.cs.pub.ro/courses/_detail/asc/teme/blockchain_paper.png?id=asc%3Ateme%3Atema2" class="media" title="asc:teme:blockchain_paper.png"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/blockchain_paper.png" class="media" alt="" width="400"></a>
+</p>
+
+<p>
+[1]
+</p>
+
+</div>
+
+<h2 class="sectionedit7" id="descrierea_temei">Descrierea temei</h2>
+<div class="level2">
+
+<p>
+În cadrul acestei teme, veți participa ca nod într-un blockchain, unde procesarea tranzacțiilor se va face pe GPU. Veți lucra pe baza unui cod existent, în C, care simulează procesul de minare a blocurilor Bitcoin. În varianta inițială, algoritmul rulează în întregime serial, pe CPU. Scopul vostru este să eficientizați timpul de execuție, <strong>paralelizând două funcții esențiale, calcularea Merkle root-ului și găsirea nonce-ului, folosind CUDA</strong>, astfel încât să obțineți un speedup al acestor funcții, rulate pe GPU.
+</p>
+
+</div>
+
+<h2 class="sectionedit8" id="fisierul_de_intrare">Fișierul de intrare</h2>
+<div class="level2">
+
+<p>
+<em>miner.cpp</em> citește un fișier de forma <em>&lt;TEST_NAME&gt;.in</em>, ce conține:
+</p>
+
+<p>
+Pe primul rând, în această ordine:
+</p>
+<ul>
+<li class="level1"><div class="li"> <em>number_of_transactions</em> – Numărul de tranzacții din fișier;</div>
+</li>
+<li class="level1"><div class="li"> <em>prev_block_hash</em> – Hash-ul blocului anterior;</div>
+</li>
+<li class="level1"><div class="li"> <em>difficulty_zeros</em> – Numărul de zerouri al dificultății;</div>
+</li>
+<li class="level1"><div class="li"> <em>max_nonce</em> – Numărul maxim de nonce-uri de verificat;</div>
+</li>
+<li class="level1"><div class="li"> <em>max_transactions_in_a_block</em> – Numărul maxim de tranzacții într-un bloc;</div>
+</li>
+<li class="level1"><div class="li"> <em>transaction_size</em> – Dimensiunea, în bytes, a fiecărei tranzacții, numărând și caracterul nul, de la finalul șirului de caractere.</div>
+</li>
+</ul>
+
+<p>
+Urmează apoi, începând cu al doilea rând, tranzacțiile propriu-zise, în număr de <em>number_of_transactions</em>, fiecare pe câte un rând, de dimensiune <em>transaction_size</em>.
+</p>
+<div class="hiddenGlobal  hiddenActive hiddenHidden"><div class="hiddenElements"></div><div class="hiddenHead  hiddenSinceBeginning"><div class="hiddenOnHidden">
+<p>
+Click pentru a vedea un exemplu de fișier de input
+</p>
+</div><div class="hiddenOnVisible">
+<p>
+Click pentru a vedea un exemplu de fișier de input
+</p>
+</div></div> <!-- .hiddenHead --><div class="hiddenBody"><pre class="code">&lt;test4.in&gt;
+100000,000000000000000000034158a91c1876f5fc2add1e69641e908956ac9de45b93,4,99999999,10000,226
+NWLRBBMQBHCDARZOWKKYHIDDQSCDXRJMOWFRXSJYBLDBEFSARCBYNECDYGGXXPKLORELLNMPAPQFWKHOPKMCOQHNWNKUEWHSQMGBBUQCLJJIVSWMDKQTBXIXMVTRRBLJPTNSNFWZQFJMAFADRRWSOFSBCNUVQHFFBSAQXWPQCACEHCHZVFRKMLNOZJKPQPXRJXKITZYXACBHHKICQCOENDTOMFGDWDWFC
+GPXIQVKUYTDLCGDEWHTACIOHORDTQKVWCSGSPQOQMSBOAGUWNNYQXNZLGDGWPBTRWBLNSADEUGUUMOQCDRUBETOKYXHOACHWDVMXXRDRYXLMNDQTUKWAGMLEJUUKWCIBXUBUMENMEYATDRMYDIAJXLOGHIQFMZHLVIHJOUVSUYOYPAYULYEIMUOTEHZRIICFSKPGGKBBIPZZRZUCXAMLUDFYKGRUOWZGI
+OOOBPPLEQLWPHAPJNADQHDCNVWDTXJBMYPPPHAUXNSPUSGDHIIXQMBFJXJCVUDJSUYIBYEBMWSIQYOYGYXYMZEVYPZVJEGEBEOCFUFTSXDIXTIGSIEEHKCHZDFLILRJQFNXZTQRSVBSPKYHSENBPPKQTPDDBUOTBBQCWIVRFXJUJJDDNTGEIQVDGAIJVWCYAUBWEWPJVYGEHLJXEPBPIWUQZDZUBDUBZV
+...</pre>
+</div></div>
+</div>
+
+<h2 class="sectionedit9" id="procesarea_datelor">Procesarea datelor</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Se citesc tranzacțiile și se grupează în blocuri. La fiecare <em>max_transactions_in_a_block</em> tranzacții, se face câte un bloc nou. Așadar, ultimul bloc minat conține un număr de tranzacții egal, sau mai mic decât această valoare.</div>
+</li>
+<li class="level1"><div class="li"> Pentru fiecare grup:</div>
+<ul>
+<li class="level2"><div class="li"> Se construiește merkle root-ul tranzacțiilor.</div>
+</li>
+<li class="level2"><div class="li"> Se formează blocul prin concatenarea <em>prev_block_hash</em> și <em>merkle_root</em>.</div>
+</li>
+<li class="level2"><div class="li"> Se caută un nonce astfel încât hash-ul rezultat să aibă <em>difficulty_zeros</em> zerouri la început.</div>
+</li>
+</ul>
+</li>
+<li class="level1"><div class="li"> Dacă nu se găsește un nonce valid până la <em>max_nonce</em>, blocul e invalidat.</div>
+</li>
+</ul>
+
+<p>
+</p><p></p><div class="notetip">
+În realitate, blocul include mai multe date, precum un timestamp Unix, ceea cea oferă nondeterminism hash-ului blocului. Dacă un nonce nu e găsit, la următoarea încercare, timestamp-ul va fi diferit, ceea ce face din nou căutarea unui nonce o opțiune validă. Pentru o testare ușoară, nu vom include un astfel de parametru în tema noastră. De asemenea, vom lucra cu fișiere de input care asigură existența a cel puțin un nonce.
+
+</div><p></p>
+<p></p>
+
+</div>
+
+<h2 class="sectionedit10" id="fisierul_de_iesire">Fișierul de ieșire</h2>
+<div class="level2">
+
+<p>
+Rezultatele se scriu în fișierul <em>&lt;TEST_NAME&gt;.out</em>, în următorul format, pentru fiecare bloc
+</p>
+<pre class="code">BLOCK_ID,NONCE,BLOCK_HASH,TIME_FOR_MERKLE_ROOT_COMPUTATION,TIME_FOR_NONCE_COMPUTATION,TIME_SUM</pre>
+
+<p>
+, unde TIME_SUM = TIME_FOR_MERKLE_ROOT_COMPUTATION + TIME_FOR_NONCE_COMPUTATION
+</p>
+
+<p>
+După procesarea tuturor tranzacțiilor, se scriu pe ultimul rând timpii totali pentru fiecare din cele 3 coloane de timpi, adică pentru toate blocurile găsite. Timpii sunt aproximați la cinci zecimale.
+</p>
+<pre class="code">TOTAL_TIME_FOR_MERKLE_ROOT_COMPUTATION,TOTAL_TIME_FOR_NONCE_COMPUTATION,TOTAL_TIME_SUM</pre>
+<div class="hiddenGlobal  hiddenActive hiddenHidden"><div class="hiddenElements"></div><div class="hiddenHead  hiddenSinceBeginning"><div class="hiddenOnHidden">
+<p>
+Click pentru a vedea un exemplu de fișier de ieșire
+</p>
+</div><div class="hiddenOnVisible">
+<p>
+Click pentru a vedea un exemplu de fișier de ieșire
+</p>
+</div></div> <!-- .hiddenHead --><div class="hiddenBody"><pre class="code">1,33865,0000517db16db1b0a4b3c2a1eee14ebc3c6beaae6420dc90a0643d23a03c167a,0.10294,0.14677,0.24970
+2,4050,00007ddf6566d4687489b21cd2764bd286e6958dd7d365fbe30de7ca4b9bbb50,0.09830,0.01761,0.11592
+3,166127,00002663dafd560b4a42eca2fba9ee2c4692318b271a40e087af715c238d879d,0.09814,0.65140,0.74954
+.....
+10,158592,0000f5e98829b6fc7d24b890e621b5ca64a6c7c4e4d097a126eae066b54b8de0,0.07127,0.49897,0.57024
+0.79865,2.10661,2.90526</pre>
+</div></div>
+</div>
+
+<h2 class="sectionedit11" id="ce_aveti_de_facut">Ce aveți de făcut</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Înțelegerea algoritmului pe CPU: Veți porni de la directorul <em>cpu_miner</em>, ce conține implementarea deja făcută serial, pe CPU. Acesta <strong>nu</strong> face parte din rezolvarea temei. Scopul codului este de a înțelege funcționalitatea pe CPU, ca apoi să optimizați căutarea nonce-ului si generarea Merkle root-ului pe GPU, folosind CUDA.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> Implementarea algoritmului pe GPU: Veți porni de la directorul <em>gpu_miner</em>, în care veți realiza implementarea în CUDA a logicii funcțiilor discutate anterior. Pentru a vă ajută, aveți deja implementate funcții ajutătoare în <em>utils.cu</em>. Vă recomandăm să va folosiți de ele în implementarea voastră.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> Lucrați <strong>DOAR</strong> în fișierul <em>utils.cu</em>. La încărcarea pe Moodle, veți încărca <strong>DOAR</strong> fișierul <em>utils.cu</em> și un fișier <em>README.md</em> cu descrierea temei și eventuale observații. Restul fișierelor vor fi ignorate, fiind suprascrise la testarea automată a temei!</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> Aveți la dispoziție 4 fișiere de intrare pentru testare. Sunteți încurajați să vă creați propriile teste pentru a verifica corectitudinea și performanța implementării voastre.</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> Compilarea și rularea temei se vor face <strong>EXCLUSIV</strong> pe coada <em>xl</em> (testarea automată va fi, de asemenea, făcută pe <em>xl</em>). Nu este nevoie să modificați nimic în <em>Makefile</em>, regulile sunt deja făcute. Tot ce trebuie să faceți este să apelați <em>make</em>, <em>make run</em> și <em>make clean</em>, ca la laborator:</div>
+</li>
+</ul>
+<pre class="code">To compile:  make
+To run:      make run TEST=&lt;TEST_NAME&gt; (example: make run TEST=test4)
+To clean:    make clean</pre>
+
+</div>
+
+<h2 class="sectionedit12" id="evaluarea_performantei_si_notarea">Evaluarea performanței și notarea</h2>
+<div class="level2">
+
+<p>
+</p><p></p><div class="noteimportant">Tema va fi verificată automat, folosind infrastructura de testare, pe baza unei suite de teste private. 
+</div><p></p>
+<p></p>
+<ul>
+<li class="level1"><div class="li"> Arhiva temei va fi încărcată pentru testare și validare pe <a href="https://curs.upb.ro/2024/mod/assign/view.php?id=115685" class="urlextern" title="https://curs.upb.ro/2024/mod/assign/view.php?id=115685" rel="nofollow">Moodle</a>. Aceasta va avea denumirea &lt;NUME_STUDENT&gt;_&lt;PRENUME_STUDENT&gt;_&lt;GRUPA&gt;_ASC_TEMA2.zip și va cuprinde obligatoriu fișierele:</div>
+<ul>
+<li class="level2"><div class="li"> <em>utils.cu</em></div>
+</li>
+<li class="level2"><div class="li"> <em>README.md</em></div>
+</li>
+</ul>
+</li>
+</ul>
+
+<p>
+</p><p></p><div class="noteclassic">
+Repository-ul pe care îl folosiți în procesul de implementare este necesar să fie privat.
+
+</div><p></p>
+<p></p>
+
+<p>
+</p><p></p><div class="notetip">
+Vă recomandăm să folosiți template-ul de README de <a href="https://gitlab.cs.pub.ro/asc/asc-public/-/blob/master/assignments/README.example.md" class="urlextern" title="https://gitlab.cs.pub.ro/asc/asc-public/-/blob/master/assignments/README.example.md" rel="nofollow">aici</a> (includerea unui link către un repo de git este opțională).
+
+</div><p></p>
+<p></p>
+<ul>
+<li class="level1"><div class="li"> Punctajul maxim este de 100 pct, distribuite astfel:</div>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> 10 pct EXPLICAȚII:</div>
+<ul>
+<li class="level2"><div class="li"> Implementarea descrisă în README, alături de rezultate și o discuție asupra lor.</div>
+</li>
+<li class="level2"><div class="li"> Programul compilează, codul nu are disfuncționalități majore.</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> 90 pct IMPLEMENTARE:</div>
+<ul>
+<li class="level2"><div class="li"> Punctaj dat de vmchecker.</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> Punctajul la testarea automată (<a href="https://curs.upb.ro/2024/mod/assign/view.php?id=115685" class="urlextern" title="https://curs.upb.ro/2024/mod/assign/view.php?id=115685" rel="nofollow">Moodle</a>) se va acorda în funcție de performanța (durata de rulare) a celor două funcții modificate, pentru o suită de teste private, generate de noi, în felul urmator:</div>
+<ul>
+<li class="level2"><div class="li"> Fiecare test (asociat unui fișier de intrare) va fi rulat de 5 ori.</div>
+</li>
+<li class="level2"><div class="li"> Se vor selecta timpii minimi obținuți pentru fiecare funcție, independent unul de altul (de exemplu, timpul minim pentru generarea Merkle root-ului poate proveni din a 3-a rulare, iar timpul minim pentru găsirea nonce-ului valid din a 4-a) și vor fi aproximați la 2 zecimale (exemplu: 0.044 se aproximeaza la 0.04, 0.045 la 0.05, si 0.046 la 0.05).</div>
+</li>
+<li class="level2"><div class="li"> Timpii rezultați vor fi comparați cu threshold-urile de timp aferente fiecărui test, pentru stabilirea punctajului.</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="level1"><div class="li"> Pentru a testa local eficiența implementării, înainte de încărcarea pe <a href="https://curs.upb.ro/2024/mod/assign/view.php?id=115685" class="urlextern" title="https://curs.upb.ro/2024/mod/assign/view.php?id=115685" rel="nofollow">Moodle</a> pentru testarea automată, vă puteți ajuta de următoarele treshold-uri de timp în cazul parametrilor predefiniți din testul 4 (<em>test4.in</em>):</div>
+<ul>
+<li class="level2"><div class="li"> Pentru Merkle root (TOTAL_TIME_FOR_MERKLE_ROOT_COMPUTATION):</div>
+<ul>
+<li class="level4"><div class="li"> Timp bun:   ≤  0.04s → 45 pct</div>
+</li>
+<li class="level4"><div class="li"> Timp mediu: ≤   0.1s → 30 pct</div>
+</li>
+<li class="level4"><div class="li"> Timp slab:  ≤   0.5s → 15 pct</div>
+</li>
+<li class="level4"><div class="li"> Timp foarte slab (&gt;0.5s) SAU Merkle root incorect: 0 pct</div>
+</li>
+</ul>
+</li>
+<li class="level2"><div class="li"> Pentru căutarea Nonce-ului (TOTAL_TIME_FOR_NONCE_COMPUTATION):</div>
+<ul>
+<li class="level4"><div class="li"> Timp bun:   ≤  0.01s → 45 pct</div>
+</li>
+<li class="level4"><div class="li"> Timp mediu: ≤   0.1s → 30 pct</div>
+</li>
+<li class="level4"><div class="li"> Timp slab:  ≤     1s → 15 pct</div>
+</li>
+<li class="level4"><div class="li"> Timp foarte slab (&gt;1s) SAU Nonce incorect: 0 pct</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<h2 class="sectionedit13" id="observatii">Observații</h2>
+<div class="level2">
+
+<p>
+</p><p></p><div class="notewarning">
+Temele vor fi testate împotriva plagiatului. Orice tentativă de copiere va fi depunctată conform <a href="https://ocw.cs.pub.ro/courses/asc/regulament" class="wikilink1" title="asc:regulament">regulamentului</a>.
+Rezultatele notării automate este orientativă și poate fi afectată de corectarea manuală.
+
+</div><p></p>
+<p></p>
+
+</div>
+
+<h2 class="sectionedit14" id="bonus">Bonus</h2>
+<div class="level2">
+<ul>
+<li class="level1"><div class="li"> Temele care obțin punctaj maxim pentru EXPLICAȚII și IMPLEMENTARE vor fi eligibile pentru un bonus de 10% din punctajul total.</div>
+</li>
+<li class="level1"><div class="li"> Bonusul se acordă pentru o implementare deosebit de eficientă.</div>
+</li>
+<li class="level1"><div class="li"> Acordarea bonusului rămâne la discreția evaluatorului, pe baza calității și inovației soluției.</div>
+</li>
+</ul>
+
+</div>
+
+<h2 class="sectionedit15" id="resurse_necesare_realizarii_temei">Resurse necesare realizării temei</h2>
+<div class="level2">
+
+<p>
+Pentru a clona <a href="https://gitlab.cs.pub.ro/asc/asc-public" class="urlextern" title="https://gitlab.cs.pub.ro/asc/asc-public" rel="nofollow"> repo-ul</a> și a accesa resursele temei 2:
+</p>
+<pre class="code bash"><span class="co4">student@fep8:~$ </span><span class="kw2">git clone</span> https:<span class="sy0">//</span>gitlab.cs.pub.ro<span class="sy0">/</span>asc<span class="sy0">/</span>asc-public.git
+<span class="co4">student@fep8:~$ </span><span class="kw3">cd</span> asc-public<span class="sy0">/</span>assignments<span class="sy0">/</span><span class="nu0">2</span>-cuda_proof_of_work</pre>
+
+</div>
+
+<h2 class="sectionedit16" id="suport_intrebari_si_clarificari">Suport, întrebări și clarificări</h2>
+<div class="level2">
+
+<p>
+Pentru întrebări sau nelămuriri legate de temă folosiți <a href="https://curs.upb.ro/2024/mod/forum/view.php?id=115670" class="urlextern" title="https://curs.upb.ro/2024/mod/forum/view.php?id=115670" rel="nofollow">forumul temei</a>.
+</p>
+
+<p>
+</p><p></p><div class="noteimportant">
+E recomandat ca orice întrebare să conțină o descriere cât mai clară a eventualei probleme. Întrebări de forma: “Nu merge X. De ce?” fără o descriere mai amănunțită vor primi un răspuns mai greu.
+<p></p>
+
+<p>
+<strong>ATENȚIE</strong> să nu postați imagini cu părți din soluția voastră pe forumul pus la dispoziție sau orice alt canal public de comunicație. Dacă veți face acest lucru, vă asumați răspunderea dacă veți primi copiat pe temă.
+
+</p></div><p></p>
+<p></p>
+
+</div>
+
+<h2 class="sectionedit17" id="bibliografie">Bibliografie</h2>
+<div class="level2">
+
+<p>
+[1]<a href="https://bitcoin.org/bitcoin.pdf" class="urlextern" title="https://bitcoin.org/bitcoin.pdf" rel="nofollow">Bitcoin Whitepaper</a>
+</p>
+
+</div>
+
+        </div>
+        <div class="right_sidebar">
+          <form action="https://ocw.cs.pub.ro/courses/start" accept-charset="utf-8" class="search" id="dw__search" method="get"><div class="no"><input type="hidden" name="do" value="search"><input type="text" id="qsearch__in" accesskey="f" name="id" class="edit" title="[F]"><input type="submit" value="Search" class="button" title="Search"><div id="qsearch__out" class="ajax_qsearch JSpopup"></div></div></form>          <div class="namespace_sidebar sidebar_box">
+
+<h1 class="sectionedit1" id="navigare">Navigare</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/regulament" class="wikilink1" title="asc:regulament">Regulament</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/echipa" class="wikilink1" title="asc:echipa">Echipă</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/orar" class="wikilink1" title="asc:orar">Orar</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT1 SECTION "Navigare" [1-387] -->
+<h1 class="sectionedit2" id="laboratoare">Laboratoare</h1>
+<div class="level1">
+
+<div><div id="nojs_indexmenu_8515650169287c8660032" data-jsajax="" class="indexmenu_nojs">
+
+<ul class="idx">
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/01" class="wikilink1" title="asc:laboratoare:01">Laboratorul 01 - Introducere în limbajul Python</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/02" class="wikilink1" title="asc:laboratoare:02">Laboratorul 02 - Fire de execuție în Python</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/03" class="wikilink1" title="asc:laboratoare:03">Laboratorul 03 - Programare concurentă în Python (continuare)</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/04" class="wikilink1" title="asc:laboratoare:04">Laboratorul 04 - Arhitecturi de tip GPGPU</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/05" class="wikilink1" title="asc:laboratoare:05">Laboratorul 05 - Arhitectura GPU NVIDIA CUDA</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/06" class="wikilink1" title="asc:laboratoare:06">Laboratorul 06 - Advanced CUDA</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/07" class="wikilink1" title="asc:laboratoare:07">Laboratorul 07 - CUDA</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/08" class="wikilink1" title="asc:laboratoare:08">Laboratorul 08 - Arhitecturi de Microprocesoare si Sisteme de Calcul</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/09" class="wikilink1" title="asc:laboratoare:09">Laboratorul 09 - Tehnici de Optimizare de Cod – Inmultirea Matricelor</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/10" class="wikilink1" title="asc:laboratoare:10">Laboratorul 10 - Analiza Performantei Programelor</a></div></li>
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/laboratoare/old-exercises" class="wikilink1" title="asc:laboratoare:old-exercises">Exerciții din alți ani</a></div></li>
+</ul>
+</div></div>
+
+</div>
+<!-- EDIT2 SECTION "Laboratoare" [388-447] -->
+<h1 class="sectionedit3" id="teme">Teme</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/teme/tema1" class="wikilink1" title="asc:teme:tema1">Tema 1</a></div>
+</li>
+<li class="level1"><div class="li"> <span class="curid"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2" class="wikilink1" title="asc:teme:tema2">Tema 2</a></span></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/teme/tema3" class="wikilink1" title="asc:teme:tema3">Tema 3</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT3 SECTION "Teme" [448-560] -->
+<h1 class="sectionedit4" id="resurse">Resurse</h1>
+<div class="level1">
+
+<div><div id="nojs_indexmenu_115915637469287c8661fd5" data-jsajax="" class="indexmenu_nojs">
+
+<ul class="idx">
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/res/wsl-x11" class="wikilink1" title="asc:res:wsl-x11">Folosire X11 în WSL2</a></div></li>
+</ul>
+</div></div>
+<ul>
+<li class="level1"><div class="li"> <a href="https://infrastructure.pages.upb.ro/wiki/docs/grid" class="urlextern" title="https://infrastructure.pages.upb.ro/wiki/docs/grid" rel="nofollow">Ghid folosire cluster</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT4 SECTION "Resurse" [561-978] -->
+<h1 class="sectionedit5" id="gpu_related">GPU related</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="https://docs.nvidia.com/pdf/CUDA_C_Programming_Guide.pdf" class="urlextern" title="https://docs.nvidia.com/pdf/CUDA_C_Programming_Guide.pdf" rel="nofollow">CUDA C Programming</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://docs.nvidia.com/cuda/pdf/CUDA_Compiler_Driver_NVCC.pdf" class="urlextern" title="https://docs.nvidia.com/cuda/pdf/CUDA_Compiler_Driver_NVCC.pdf" rel="nofollow"> CUDA NVCC compiler</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://docs.nvidia.com/cuda/profiler-users-guide/index.html" class="urlextern" title="https://docs.nvidia.com/cuda/profiler-users-guide/index.html" rel="nofollow"> Visual Profiler</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://developer.download.nvidia.com/compute/cuda/9.1/Prod/docs/sidebar/CUDA_Toolkit_Release_Notes.pdf" class="urlextern" title="https://developer.download.nvidia.com/compute/cuda/9.1/Prod/docs/sidebar/CUDA_Toolkit_Release_Notes.pdf" rel="nofollow">CUDA 9.1 Toolkit</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://international.download.nvidia.com/tesla/pdf/tesla-k40-passive-board-spec.pdf" class="urlextern" title="http://international.download.nvidia.com/tesla/pdf/tesla-k40-passive-board-spec.pdf" rel="nofollow">NVIDIA Tesla K40M</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://www.nvidia.com/docs/IO/43395/NV_DS_Tesla_C2050_C2070_jul10_lores.pdf" class="urlextern" title="https://www.nvidia.com/docs/IO/43395/NV_DS_Tesla_C2050_C2070_jul10_lores.pdf" rel="nofollow">NVIDIA Tesla C2070</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://www.nvidia.com/docs/io/43395/nv_ds_tesla_c2050_c2070_apr10_final_lores.pdf" class="urlextern" title="http://www.nvidia.com/docs/io/43395/nv_ds_tesla_c2050_c2070_apr10_final_lores.pdf" rel="nofollow">Nvidia Tesla 2050/2070</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://cseweb.ucsd.edu/classes/fa12/cse141/pdf/09/GPU_Gahagan_FA12.pdf" class="urlextern" title="https://cseweb.ucsd.edu/classes/fa12/cse141/pdf/09/GPU_Gahagan_FA12.pdf" rel="nofollow">Nvidia CUDA Fermi/Tesla</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT5 SECTION "GPU related" [979-1827] -->
+<h1 class="sectionedit6" id="lecture_related">Lecture related</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/extra/comutatoare" class="wikilink1" title="asc:extra:comutatoare">Comutatoare</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/extra/taxonomii" class="wikilink1" title="asc:extra:taxonomii">Taxonomia Flynn</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/extra/sbc" class="wikilink1" title="asc:extra:sbc">Single Board Computers</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/extra/epic" class="wikilink1" title="asc:extra:epic">Explicitly Parallel Instruction Computing</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/extra/intel" class="wikilink1" title="asc:extra:intel">Intel Parallel Studio</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT6 SECTION "Lecture related" [1828-2100] -->
+<h1 class="sectionedit7" id="utilitare">Utilitare</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="http://en.wikipedia.org/wiki/Dinero_%28cache_simulator%29" class="urlextern" title="http://en.wikipedia.org/wiki/Dinero_%28cache_simulator%29" rel="nofollow">Dinero cache simulator</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="http://people.csail.mit.edu/pgbovine/python/tutor.html#mode=visualize" class="urlextern" title="http://people.csail.mit.edu/pgbovine/python/tutor.html#mode=visualize" rel="nofollow">Python Visual Interpretor</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT7 SECTION "Utilitare" [2101-2318] -->
+<h1 class="sectionedit8" id="older_labs_resources">Older Labs &amp; Resources</h1>
+<div class="level1">
+<ul>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/ncittutorial" class="wikilink1" title="asc:cellcookbook:ncittutorial">Cell - Rulare pe CLUSTER</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/gdb" class="wikilink1" title="asc:cellcookbook:gdb">GDB on Cell BE</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/mailboxhandson" class="wikilink1" title="asc:cellcookbook:mailboxhandson">Mailbox Hands-On</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/aboutcell" class="wikilink1" title="asc:cellcookbook:aboutcell">Arhitectura Cell BE</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/kickstart" class="wikilink1" title="asc:cellcookbook:kickstart">Kickstart Cell BE</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/dma101" class="wikilink1" title="asc:cellcookbook:dma101">DMA 101</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/refmanuals" class="wikilink1" title="asc:cellcookbook:refmanuals">Reference Manuals</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/simulator" class="wikilink1" title="asc:cellcookbook:simulator">Folosirea simulatorului</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/branch" class="wikilink1" title="asc:cellcookbook:branch"> Branch Prediction</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/profiler" class="wikilink1" title="asc:cellcookbook:profiler"> Cell Profiler</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/tutorial-eclipse" class="wikilink1" title="asc:cellcookbook:tutorial-eclipse">Tutorial Cell - Eclipse</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/smc" class="wikilink1" title="asc:cellcookbook:smc">Software Managed Cache</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/cellcookbook/dmalists" class="wikilink1" title="asc:cellcookbook:dmalists">Liste DMA</a></div>
+</li>
+<li class="level1"><div class="li"> <a href="https://ocw.cs.pub.ro/courses/asc/ibmworkshop/index" class="wikilink1" title="asc:ibmworkshop:index">Continut</a></div>
+</li>
+</ul>
+
+</div>
+<!-- EDIT8 SECTION "Older Labs & Resources" [2319-] -->
+</div>
+<div class="toc_sidebar sidebar_box">
+<!-- TOC START -->
+<div id="sb__right__dw__toc">
+<h3 class="toggle">Table of Contents</h3>
+<div>
+
+<ul class="toc">
+<li class="level1"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#tema_2_-_implementarea_in_cuda_a_arborelui_merkle_si_a_algoritmului_de_consens_proof_of_work_din_cadrul_bitcoin">Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin</a></div>
+<ul class="toc">
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#enunt">Enunț</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#obiectivele_temei">Obiectivele temei</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#introducere">Introducere</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#algoritmul_de_consens">Algoritmul de consens</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#structura_unui_bloc">Structura unui bloc</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#descrierea_temei">Descrierea temei</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#fisierul_de_intrare">Fișierul de intrare</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#procesarea_datelor">Procesarea datelor</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#fisierul_de_iesire">Fișierul de ieșire</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#ce_aveti_de_facut">Ce aveți de făcut</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#evaluarea_performantei_si_notarea">Evaluarea performanței și notarea</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#observatii">Observații</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#bonus">Bonus</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#resurse_necesare_realizarii_temei">Resurse necesare realizării temei</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#suport_intrebari_si_clarificari">Suport, întrebări și clarificări</a></div></li>
+<li class="level2"><div class="li"><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#bibliografie">Bibliografie</a></div></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<!-- TOC END -->
+</div>
+        </div>
+      
+    
+      <div class="stylefoot">
+        <div class="meta">
+          <div class="user">
+                    </div>
+          <div class="doc">
+          asc/teme/tema2.txt · Last modified: 2025/05/13 16:32 by costin.carabas          </div>
+        </div>
+      </div>
+
+    <div class="clearer"></div>
+
+    
+                <div class="bar" id="bar__bottom">
+      <div class="bar-left">
+        <a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2?do=revisions" class="action revs" accesskey="o" rel="nofollow" title="Old revisions [O]">Old revisions</a>      </div>
+      <div class="bar-right">
+        <a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2?do=media&amp;ns=asc%3Ateme" class="action media" rel="nofollow" title="Media Manager">Media Manager</a><a href="https://ocw.cs.pub.ro/courses/asc/teme/tema2#dokuwiki__top" class="action top" accesskey="t" rel="nofollow" title="Back to top [T]">Back to top</a>      </div>
+    </div>
+    <div class="clearer"></div>
+            
+    <div align="center" class="footerinc">
+  <div class="license"><a href="http://creativecommons.org/licenses/by-sa/3.0/" rel="license"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/cc-by-sa.png" alt="CC Attribution-Share Alike 3.0 Unported"></a></div>
+  <a target="_blank" href="http://www.chimeric.de/" title="www.chimeric.de"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/button-chimeric-de.png" width="80" height="15" alt="www.chimeric.de" border="0"></a>
+
+  <a target="_blank" href="http://jigsaw.w3.org/css-validator/check/referer" title="Valid CSS"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/button-css.png" width="80" height="15" alt="Valid CSS" border="0"></a>
+
+  <a target="_blank" href="http://wiki.splitbrain.org/wiki:dokuwiki" title="Driven by DokuWiki"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/button-dw.png" width="80" height="15" alt="Driven by DokuWiki" border="0"></a>
+
+  <a target="_blank" href="http://www.firefox-browser.de/" title="do yourself a favour and use a real browser - get firefox"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/button-firefox.png" width="80" height="15" alt="do yourself a favour and use a real browser - get firefox!!" border="0"></a>
+  
+  <a target="_blank" href="https://ocw.cs.pub.ro/courses/feed.php" title="Recent changes RSS feed"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/button-rss.png" width="80" height="15" alt="Recent changes RSS feed" border="0"></a>
+
+  <a target="_blank" href="http://validator.w3.org/check/referer" title="Valid XHTML 1.0"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/button-xhtml.png" width="80" height="15" alt="Valid XHTML 1.0" border="0"></a>
+</div>
+
+  </div>
+</div>
+
+<div class="no"><img src="./Tema 2 - Implementarea în CUDA a arborelui Merkle și a algoritmului de consens Proof of Work din cadrul Bitcoin [CS Open CourseWare]_files/indexer.php" width="2" height="1" alt=""></div>
+
+
+</body></html>

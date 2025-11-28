@@ -1,14 +1,40 @@
-# Tema 2 - ASC
+<img src="./README_imgs/blockchain.jpg" alt="banner" width="100%" height="400px" style="object-fit: cover;"/>
 
-## Merkel Root
+# CUDA Merkel Root Tree & Proof of Work
 
-Pentru construirea radacinii Merkle, am folosit doua kerneluri CUDA:
+## Introduction
 
-1. `hash_kernel` — calculează hash-ul pentru fiecare tranzactie de start
-2. `merge_kernel` — concatenează hash-urile pentru a obtine hash-urile parinte
+This project implements a blockchain mining simulation using CUDA to accelerate two critical components: Merkle Root computation and Proof of Work nonce finding. The implementation demonstrates how GPU parallelization can significantly improve the performance of blockchain operations compared to traditional CPU-based approaches.
 
-Codul scris pe CPU mergea iterativ, pe fiecare nivel extrage un hash, incrementeaza aplica functia de sha256, apoi trece la urmatorul nivel. Pe codul de CUDA, am extras doua cate doua hash-uri si le-am concatenat. Principul de concatenare este acelasi.
+## Project Structure
 
+The project consists of two main components:
+- **CPU Miner** (`cpu_miner/`): Reference implementation showing the serial CPU approach
+- **GPU Miner** (`gpu_miner/`): Optimized CUDA implementation with parallelized Merkle Root computation and nonce finding
+
+## Algorithm Overview
+
+### Blockchain Consensus Mechanism
+- **Nodes/Miners**: Participate in the consensus process without trusting each other
+- **Mathematical Problem**: Miners solve computationally complex problems to gain trust
+- **Dynamic Difficulty**: Problem complexity increases with more participants
+
+### Block Structure
+![Block Structure](./README_imgs/block-structure.png)
+- **Previous Block Hash**: Links to the previous block in the chain
+- **Merkle Root**: Hash of all transactions in the block using a Merkle Tree
+- **Nonce**: 32-bit integer found through Proof of Work to meet difficulty requirements
+
+## CUDA Implementation Details
+
+### Merkle Root Computation
+
+The Merkle Root is computed using two CUDA kernels:
+
+1. **`hash_kernel`**: Computes SHA-256 hashes for each initial transaction
+2. **`merge_kernel`**: Concatenates and hashes pairs of hashes to build the tree
+
+**Tree Construction Process:**
 ```text
 Level 0 (initial):   [H0] [H1] [H2] [H3] [H4] [H5] [H6] [H7]
                       ↓↓   ↓↓   ↓↓   ↓↓
@@ -19,64 +45,121 @@ Level 2:            [H0123] [H4567]
 Level 3 (root):     [H01234567]
 ```
 
-## Find Nonce
 
-Pentru a gasi nonce-ul, initial am folosit varianta de unified memory (prin `cudaMallocManaged`) pentu a optimiza transferul de date intre CPU si GPU de a completa calculele din bloc dupa ce a fost gasit nonce-ul. Insa, aceasta varianta a adus un overhead destul de mare, in urmatoarea varianta am incercat sa ma folosesc de shared memory pentru a partaja datele, precum diffculty, care sunt constate pentru toate blocurile. In final, am revenit la varianta intiala in care am folosit `cudaMalloc`.
+### Nonce Finding (Proof of Work)
 
-Varianta de cod CPU mergea iterativ. Pentru codul de CUDA am ales sa merg pe batch-uri. Am impartit INT32_MAX in batch-uri, iar fiecare thread verifica un nonce dintr-un batch. Batch-urile sunt verificate secvential, iar kernel-urile dintr-un thread acopera un interval de nonce-uri. Daca daca gaseste nonce-ul, se opreste si urmatoarele thread-uri nu mai sunt lansate. Deoacere mai multe thread-uri cauta nonce-ul, am folosit `atomicMin` pentru a salva cel mai mic nonce gasit.
+The implementation uses batch processing for nonce discovery:
+- **Batch Division**: INT32_MAX is divided into batches processed by different threads
+- **Parallel Search**: Multiple threads search different nonce ranges simultaneously
+- **Early Termination**: Stops searching once a valid nonce is found
+- **Atomic Operations**: Uses `atomicMin` to track the smallest valid nonce found
 
-## Rezultate
+**Memory Optimization Evolution:**
+- Started with unified memory (`cudaMallocManaged`)
+- Experimented with shared memory for constant data
+- Final implementation uses `cudaMalloc` for optimal performance
 
-- Testul 1
-```
-1,900494,000000881511cfcd2e9374d7211f297af88db569e5dc26d7fdd2c949261518a6,0.00129,0.01123,0.01252
-2,766620,000008a702026948c36b7a10f9ca5f17544a76d82640c15c0025f0e9ee1ab9c9,0.00134,0.00970,0.01104
-3,1891498,00000ea442556e12d109108b2fb12b171846d8e4300b3e75d8cc6123a3ba60d9,0.00116,0.02265,0.02381
-4,406593,00000f27c4382a2bad0b52cd26361676a6d639546854ea2f6d0e351cd34adbf7,0.00105,0.00574,0.00679
-0.00484,0.04931,0.05415
-```
+## Input/Output Format
 
-- Testul 2
-```
-1,943459,0000090f0cb0b2282c1521c1ebfaed03f0abc78e0aa03ef74e87d3fd390991b4,0.00146,0.01186,0.01332
-2,37276,00000814f1715786664b7f98c1bc94c45d43af0bff430df688fdd33f5b09df2d,0.00133,0.00138,0.00270
-3,58778,00000136de6f150524d4c7d8bed6ea0ea25eb61e2838c8894af6085608f6b432,0.00130,0.00166,0.00296
-4,697738,0000045e12b511a18da3920a322384bfba7384c4ec80b6b367e24c8d3b629c19,0.00129,0.00917,0.01045
-5,1511194,00000ee66ed61e7cf1a3b3357475c1babbebdda1c85b5dd85ef3a1efdac688d3,0.00133,0.01832,0.01965
-6,521935,0000084498d1ef9dd4bb4ff0a62c67ba76ceb5ff584818d636deb1bf2671fd26,0.00120,0.00702,0.00822
-0.00790,0.04940,0.05730
-```
+### Input File (`<TEST_NAME>.in`)
+First line contains (in order):
+- `number_of_transactions`: Total transactions in file
+- `prev_block_hash`: Hash of the previous block
+- `difficulty_zeros`: Number of leading zeros required
+- `max_nonce`: Maximum nonce values to check
+- `max_transactions_in_a_block`: Maximum transactions per block
+- `transaction_size`: Size of each transaction in bytes
 
-- Testul 3
-```
-1,306595740,0000000cb437cda3f91a90f9caa0f96de49cad72d92b4f0e01d501b4ea681294,0.00260,3.35143,3.35403
-2,77457731,000000024044f69da03bcf87ed827b9f049ebda6a68f94da985d8726467acc6d,0.00219,0.83926,0.84145
-3,266092792,00000002dbf55154df8f53bf941c4c04ec2226eedb97c6657481d0fc664cdad9,0.00214,2.89994,2.90209
-4,327939689,00000000a7bd8d319bd9b9fa5791f7297b9b0191d5a3fff036268ae0f7fc53fe,0.00216,3.57631,3.57847
-5,282875934,00000006036a6362ed3afff569ebc0b4f737f1f6ef0741dcf6edfebac15eacef,0.00216,3.08487,3.08703
-6,169857780,00000000d40ad63567eaf46eefa290e7e9f328d7ca9a8d150ad400735932aebd,0.00215,1.84754,1.84968
-7,349485382,0000000446d63eb17f3d217517ac4b66d97c5badbb92cc79e73705d97a80d087,0.00215,3.80928,3.81142
-8,673944999,00000004f5a39c3cb1dc89db4bf833cbdde133b98a5a9181163ccd99a4cf6139,0.00215,7.35551,7.35767
-9,202339361,00000008d33fe69965ec28cd287f59dc5f21edaab5ac4aa4da1fdd93faa39ba3,0.00218,2.20419,2.20637
-10,17513515,000000085e521cce31c767126f20d5fb97de65492cb91d15804ba0f25452984b,0.00236,0.19036,0.19272
-11,274745582,0000000eca6d21b35eba0c4f50817ef16cd44a5b4e5a78d999cf94b2c2f2719a,0.00216,2.99444,2.99660
-0.02439,32.15315,32.17754
+Subsequent lines contain the actual transactions.
+
+### Output File (`<TEST_NAME>.out`)
+For each block:
+```text
+BLOCK_ID,NONCE,BLOCK_HASH,TIME_FOR_MERKLE_ROOT_COMPUTATION,TIME_FOR_NONCE_COMPUTATION,TIME_SUM
 ```
 
-- Testul 4
-```
-1,33865,0000517db16db1b0a4b3c2a1eee14ebc3c6beaae6420dc90a0643d23a03c167a,0.00448,0.00137,0.00585
-2,4050,00007ddf6566d4687489b21cd2764bd286e6958dd7d365fbe30de7ca4b9bbb50,0.00440,0.00114,0.00554
-3,166127,00002663dafd560b4a42eca2fba9ee2c4692318b271a40e087af715c238d879d,0.00425,0.00281,0.00706
-4,8760,0000e977ded8d6d67b8a1c6f5954ee39e5f3099803292aabb6dcdc430d42fbdd,0.00422,0.00095,0.00517
-5,7978,0000a8716c466d3ab64fefc62bf2b2e39b177db96546b167d4286c8032270b21,0.00421,0.00100,0.00521
-6,30196,00003268d521dc0db0603eb1b4de4d9d910fbe4095a304e4692c96899390e836,0.00423,0.00127,0.00550
-7,27032,0000bb180cf54a449b7999a19e5d0bd060188e38f2359eb85facf55f37b1a7fa,0.00422,0.00098,0.00521
-8,26554,0000325792f0b9d31e8fa97ee03ce1977cd83b7ce51c219946db371284712f77,0.00423,0.00106,0.00528
-9,151612,0000b07e02c96d65174edcad724c8ca12d4a1186efe59fb3d2bb5ee93470178b,0.00422,0.00269,0.00692
-10,158592,0000f5e98829b6fc7d24b890e621b5ca64a6c7c4e4d097a126eae066b54b8de0,0.00419,0.00269,0.00689
-0.04266,0.01596,0.05862
+Final line shows total times:
+```text
+TOTAL_TIME_FOR_MERKLE_ROOT_COMPUTATION,TOTAL_TIME_FOR_NONCE_COMPUTATION,TOTAL_TIME_SUM
 ```
 
-## Resurse
+## Processing Pipeline
+
+1. **Transaction Grouping**: Transactions are grouped into blocks based on `max_transactions_in_a_block`
+2. **Merkle Root Calculation**: Compute Merkle Root for each block's transactions
+3. **Block Formation**: Concatenate previous block hash and Merkle Root
+4. **Nonce Search**: Find valid nonce that meets difficulty requirements
+5. **Validation**: Block is invalidated if no valid nonce is found within `max_nonce`
+
+
+## Build and Execution
+
+### Environment Setup
+
+This project requires:
+- CUDA Toolkit (tested with 12.2.2)
+- NVIDIA GPU with compute capability 3.5+
+- Slurm workload manager
+
+```bash
+# Compile
+make    
+
+# Compile with specific compiler
+make COMPILER=gcc build
+
+# Compile with specific compiler and locally
+make COMPILER=gcc build LOCAL=y
+
+# Run specific test
+make run TEST=<TEST_NAME>  # Example: make run TEST=test4
+
+# Clean build artifacts
+make clean
+```
+
+## Performance Comparison
+
+### CPU vs GPU Execution
+
+<div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+  <img src="./README_imgs/time-comparison.png" alt="Performance Comparison" width="50%"/>
+  <img src="./README_imgs/speedup-analysis.png" alt="Speedup Chart" width="50%"/>
+</div>
+<img src="./README_imgs/merkle-vs-nonce-comparison.png" alt="Detailed Results" width="50%" style="margin: 10px;"/>
+
+
+| Test | Component | CPU Time (s) | GPU Time (s) | Speedup |
+|------|-----------|--------------|--------------|---------|
+| Test 1 | Merkle Root | 0.00043 | 0.00484 | 0.09x |
+| Test 1 | Nonce Finding | 12.86962 | 0.04931 | **261x** |
+| Test 1 | Total | 12.87005 | 0.05415 | **238x** |
+| Test 2 | Merkle Root | 0.00055 | 0.00790 | 0.07x |
+| Test 2 | Nonce Finding | 12.04284 | 0.04940 | **244x** |
+| Test 2 | Total | 12.04339 | 0.05730 | **210x** |
+| Test 3 | Merkle Root | - | 0.02439 | - |
+| Test 3 | Nonce Finding | - | 32.15315 | - |
+| Test 3 | Total | - | 32.17754 | | - |
+| Test 4 | Merkle Root | 0.83722 | 0.04266 | **19.6x** |
+| Test 4 | Nonce Finding | 2.08098 | 0.01596 | **130x** |
+| Test 4 | Total | 2.91820 | 0.05862 | **49.8x** |
+
+
+<img src="./README_imgs/test-3-gpu.png" alt="Speedup Breakdown" width="50%" style="margin: 10px;"/>
+
+> Test 3 results are not available for CPU due to excessive computation time.
+
+The CUDA implementation demonstrates significant speedup over the CPU version:
+- Merkle Root: Parallel tree construction vs sequential hashing
+- Nonce Finding: Massive parallel search vs iterative trial-and-error
+
+### Key Optimizations
+- Parallel Tree Construction: Multiple levels of Merkle tree built concurrently
+- Batch Nonce Processing: Divides search space across GPU threads
+- Memory Management: Optimized data transfer between host and device
+- Early Termination: Stops unnecessary computation once solution is found
+
+## Resources
+- [Bitcoin: A Peer-to-Peer Electronic Cash System](https://bitcoin.org/bitcoin.pdf)
 - [An Example of Parallel Merkle Tree Traversal: Post-Quantum Leighton-Micali Signature on the GPU](https://dl.acm.org/doi/10.1145/3659209)
+- [Course Assignment README](./README_Assignment/Tema%202%20-%20Implementarea%20în%20CUDA%20a%20arborelui%20Merkle%20și%20a%20algoritmului%20de%20consens%20Proof%20of%20Work%20din%20cadrul%20Bitcoin%20[CS%20Open%20CourseWare].html)

@@ -114,7 +114,7 @@ __global__ void merge_kernel(BYTE (*hashes)[SHA256_HASH_SIZE], int n) {
     }
 }
 
-// TODO 1: Implement this function in CUDA
+// Merkle Tree Construction
 void construct_merkle_root(int transaction_size, BYTE *transactions, int max_transactions_in_a_block, int n, BYTE merkle_root[SHA256_HASH_SIZE]) {
     BYTE (*hashes)[SHA256_HASH_SIZE];
     cudaMalloc((void **)&hashes, sizeof(BYTE) * SHA256_HASH_SIZE * max_transactions_in_a_block);
@@ -181,7 +181,7 @@ __global__ void find_nonce_kernel(BYTE *difficulty, uint32_t batch_offset, uint3
     }
 }
 
-// TODO 2: Implement this function in CUDA
+// Finding the best nonce
 int find_nonce(BYTE *difficulty, uint32_t max_nonce, BYTE *block_content, size_t current_length, BYTE *block_hash, uint32_t *valid_nonce) {
     BYTE *v_difficulty;
     cudaMalloc((void **)&v_difficulty, SHA256_HASH_SIZE);
